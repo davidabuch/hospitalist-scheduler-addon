@@ -2,7 +2,7 @@ name: Hospitalist Scheduler (Release)
 slug: hospitalist_scheduler_release
 description: Cloudflare Access-protected staging with optional signed private readiness;
   scheduling disabled
-version: 0.11.2
+version: 0.11.3
 startup: application
 boot: manual
 init: true
@@ -24,6 +24,9 @@ options:
   monthly_scheduling_enabled: false
   connector_client_id: ''
   connector_access_aud: ''
+  connector_read_operations: ''
+  connector_admin_operations: ''
+  connector_owner_audience: ''
 schema:
   cf_access_team_domain: str
   cf_access_aud: str
@@ -39,6 +42,9 @@ schema:
   monthly_scheduling_enabled: bool
   connector_client_id: str
   connector_access_aud: str
+  connector_read_operations: str
+  connector_admin_operations: str
+  connector_owner_audience: str
 ports: {}
 map: []
 host_network: false
