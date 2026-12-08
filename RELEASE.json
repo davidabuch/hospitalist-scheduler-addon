@@ -1,6 +1,6 @@
 {
-  "source_revision": "22e9db7eba5234530ba3e247c4b9bbc776866951",
-  "version": "0.11.5",
+  "source_revision": "c659a65c2ca6ce4fb7e23bc860192d34ab8e1cc3",
+  "version": "0.11.6",
   "image": "ghcr.io/davidabuch/hospitalist-scheduler",
   "slug": "hospitalist_scheduler_release"
 }
