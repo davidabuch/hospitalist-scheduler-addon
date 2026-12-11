@@ -2,7 +2,7 @@ name: Hospitalist Scheduler (Release)
 slug: hospitalist_scheduler_release
 description: Cloudflare Access-protected staging with optional signed private readiness;
   scheduling disabled
-version: 0.11.11
+version: 0.11.12
 startup: application
 boot: manual
 init: true
@@ -22,6 +22,11 @@ options:
   physician_admin_enabled: false
   monthly_intake_enabled: false
   monthly_scheduling_enabled: false
+  monthly_generation_search_seconds: 30
+  monthly_optimization_seconds: 240
+  monthly_generation_memory_mib: 1024
+  monthly_mod_search_workers: 1
+  monthly_weekend_one_off_review_limit: 5
   connector_client_id: ''
   connector_access_aud: ''
   connector_read_operations: ''
@@ -40,6 +45,11 @@ schema:
   physician_admin_enabled: bool
   monthly_intake_enabled: bool
   monthly_scheduling_enabled: bool
+  monthly_generation_search_seconds: int(30,600)
+  monthly_optimization_seconds: int(0,1800)
+  monthly_generation_memory_mib: int(1024,3072)
+  monthly_mod_search_workers: int(1,4)
+  monthly_weekend_one_off_review_limit: int(0,200)
   connector_client_id: str
   connector_access_aud: str
   connector_read_operations: str
