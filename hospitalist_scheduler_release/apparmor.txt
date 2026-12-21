@@ -1,26 +1,32 @@
-# Supervisor replaces this profile name with the installed application ID.
-# Default deny for writes: immutable image files are readable, never writable.
+# Supervisor replaces only the outer name with the installed application ID.
 profile hospitalist_scheduler_staging flags=(attach_disconnected,mediate_deleted) {
-  /** mr,
-  /dev/init ix,
-  /usr/local/bin/python3{,.12} ix,
+  # Only Docker's init may forward TERM across the permanent UID drop.
+  /{dev/init,sbin/docker-init} mr,
+  capability kill,
+  signal (receive),
+  signal (send) set=(term) peer=**//scheduler,
+  /usr/local/bin/python3{,.12} Cx -> scheduler,
 
-  # Bootstrap owns only the private directories, then permanently drops UID/GID.
-  capability chown,
-  capability dac_override,
-  capability setgid,
-  capability setuid,
+  # Mandatory transition. Python and all descendants stay confined here.
+  profile scheduler flags=(attach_disconnected,mediate_deleted) {
+    /** mr,
+    /usr/local/bin/python3{,.12} ix,
 
-  /data/{,**} rwkl,
-  /tmp/{,**} rwkl,
-  /dev/shm/{,**} rwkl,
-  /dev/null rw,
+    capability chown,
+    capability dac_override,
+    capability setgid,
+    capability setuid,
 
-  # Access JWKS HTTPS, DNS, the HTTP listener and private worker IPC.
-  network inet stream,
-  network inet6 stream,
-  network inet dgram,
-  network inet6 dgram,
-  unix,
-  signal,
+    /data/{,**} rwkl,
+    /tmp/{,**} rwkl,
+    /dev/shm/{,**} rwkl,
+    /dev/null rw,
+
+    network inet stream,
+    network inet6 stream,
+    network inet dgram,
+    network inet6 dgram,
+    unix,
+    signal,
+  }
 }
